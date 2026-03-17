@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Taxonomy for Ground Foundry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e1117;
+      --surface: #161b27;
+      --border: #252d3d;
+      --text: #d4dbe8;
+      --muted: #6b7a96;
+      --accent: #4f8ef7;
+      --accent-warm: #f0934a;
+      --t1: #4ade80;
+      --t2: #60a5fa;
+      --t3: #a78bfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 17, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 16px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+
+    .nav-links a:hover { background: var(--surface); }
+
+    .t1-link { color: var(--t1); }
+    .t2-link { color: var(--t2); }
+    .t3-link { color: var(--t3); }
+    .meta-link { color: var(--muted); }
+
+    /* Hero */
+    .hero {
+      padding: 80px 40px 64px;
+      max-width: 860px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(36px, 5.5vw, 58px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #edf2ff;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 640px;
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    /* Tier badge */
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .tier-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .t1 .tier-badge { background: rgba(74, 222, 128, 0.1); color: var(--t1); }
+    .t1 .tier-badge .dot { background: var(--t1); }
+    .t2 .tier-badge { background: rgba(96, 165, 250, 0.1); color: var(--t2); }
+    .t2 .tier-badge .dot { background: var(--t2); }
+    .t3 .tier-badge { background: rgba(167, 139, 250, 0.1); color: var(--t3); }
+    .t3 .tier-badge .dot { background: var(--t3); }
+    .meta .tier-badge { background: rgba(240, 147, 74, 0.1); color: var(--accent-warm); }
+    .meta .tier-badge .dot { background: var(--accent-warm); }
+
+    /* Main layout */
+    .main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 64px 40px 120px;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 72px;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 28px;
+      font-style: italic;
+      color: #edf2ff;
+      margin-top: 8px;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 8px;
+      font-weight: 300;
+    }
+
+    /* Concept cards */
+    .concepts {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .concept {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+
+    .concept:hover { border-color: #3a4560; }
+
+    .concept-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .concept-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #c8d4ec;
+      letter-spacing: 0.01em;
+    }
+
+    .concept-arrow {
+      color: var(--muted);
+      font-size: 12px;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .concept.open .concept-arrow { transform: rotate(180deg); }
+
+    .concept-body {
+      display: none;
+      padding: 0 24px 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .concept.open .concept-body { display: block; }
+
+    .concept-body p {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.75;
+      font-weight: 300;
+      padding-top: 18px;
+    }
+
+    .concept-body p + p { margin-top: 12px; }
+
+    /* Highlight spans */
+    .hl {
+      background: rgba(79, 142, 247, 0.12);
+      color: #93bfff;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Meta concept section */
+    .meta-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .meta-card-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 36px;
+      font-style: italic;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .meta-card-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #c8d4ec;
+      margin-bottom: 10px;
+    }
+
+    .meta-card p {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 40px;
+      max-width: 860px;
+      margin: 0 auto;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 12px 20px; }
+      .hero { padding: 48px 20px 40px; }
+      .main { padding: 40px 20px 80px; }
+      footer { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Ground Foundry / AI Taxonomy</span>
+  <div class="nav-links">
+    <a href="#tier1" class="t1-link">Tier 1 — Speak Fluently</a>
+    <a href="#tier2" class="t2-link">Tier 2 — Hold Your Own</a>
+    <a href="#tier3" class="t3-link">Tier 3 — Know Conceptually</a>
+    <a href="#meta" class="meta-link">What to Track</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Internal Reference</div>
+  <h1>AI Taxonomy for Ground Foundry</h1>
+  <p class="hero-sub">Organized by how directly each concept affects customer conversations, product decisions, and investor pitch — from concepts you should speak fluently to ones your technical co-founder can own.</p>
+</div>
+
+<div class="main">
+
+  <!-- TIER 1 -->
+  <div class="section t1" id="tier1">
+    <div class="section-header">
+      <div class="tier-badge"><span class="dot"></span>Tier 1</div>
+      <div class="section-title">You Need to Speak Fluently About These</div>
+      <div class="section-desc">These come up in every conversation with frontier lab customers and directly shape what Ground Foundry builds.</div>
+    </div>
+    <div class="concepts">
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Post-training data taxonomy</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>Frontier labs distinguish sharply between <span class="hl">pre-training data</span> (massive, broad, lower quality) and <span class="hl">post-training data</span> (curated, task-specific, higher quality). Post-training itself breaks into SFT data (demonstrations of correct behavior — "here's what a good response looks like"), preference data (pairs where humans say A is better than B), and RL environment data (interactive setups where models practice and get rewards).</p>
+          <p>Ground Foundry's value is strongest in the latter two categories, because they're the hardest to synthesize. You should know these distinctions cold and be able to explain why real workflow traces produce better versions of each.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Synthetic data vs. real data and the ceiling problem</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>This is your core defensibility argument, so you need to understand the technical nuance. Synthetic data is generated by existing models — it's cheap and scalable but fundamentally limited because a model can't teach itself things it doesn't already know. This is called <span class="hl">model collapse</span> when taken to extremes.</p>
+          <p>Real workflow data captures human decision-making, error-correction patterns, and domain expertise that doesn't exist in any model's training set. The specific gap is in long-horizon agentic traces — a model can synthesize a single code function, but it can't synthesize a realistic 45-minute debugging session where a human navigates ambiguous errors across multiple files. That's your product.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Trajectories and traces</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>A <span class="hl">trajectory</span> is the full sequence of states, actions, and observations in an agentic task. When a developer uses a CLI tool to fix a bug — the commands they run, the files they read, the errors they encounter, the decisions they make — that entire interaction record is a trajectory. <span class="hl">Traces</span> are the raw logged data from which trajectories are constructed.</p>
+          <p>Ground Foundry is essentially in the trajectory capture and curation business. Customers care about trajectory length (number of steps), diversity (different approaches to similar problems), and fidelity (does it reflect real human behavior, not synthetic imitations).</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Reward modeling and verification</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>For RL training to work, you need a way to score whether a trajectory was successful. This can be programmatic (did the code pass tests?), model-based (did a judge model rate it highly?), or human-evaluated.</p>
+          <p>Ground Foundry's data is more valuable if it comes with built-in reward signals — for example, workflow traces where you can verify that the end state was correct. Understanding this lets you design your capture pipeline to include verifiability from the start, which is a significant upsell.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Data contamination and decontamination</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>Frontier labs are obsessed with ensuring their training data doesn't contain answers to their evaluation benchmarks — if it does, benchmark scores are meaningless. Any data supplier needs to demonstrate rigorous decontamination.</p>
+          <p>You should understand how this works (embedding similarity checks, exact-match filtering against benchmark datasets) because it will come up in every procurement conversation.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Alignment and safety data</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>Every frontier lab has a safety team, and they're perpetually hungry for data covering refusals, jailbreak attempts, edge-case instructions, and culturally sensitive topics. This is a distinct data vertical with its own buyers inside lab organizations.</p>
+          <p>The Nemotron paper's safety section shows how much effort goes into this — and how synthetic approaches to safety data have known blind spots that real-world adversarial data can fill.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIER 2 -->
+  <div class="section t2" id="tier2">
+    <div class="section-header">
+      <div class="tier-badge"><span class="dot"></span>Tier 2</div>
+      <div class="section-title">Understand Well Enough to Hold Your Own</div>
+      <div class="section-desc">These shape how your customers evaluate and use data, and they inform product architecture decisions.</div>
+    </div>
+    <div class="concepts">
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Scaling laws</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>The empirical finding that model performance improves predictably as you increase compute, data, and parameters. The key insight for Ground Foundry: scaling laws for pre-training are well-understood, but scaling laws for post-training are still being figured out. Labs are actively experimenting with how much post-training data they need and what kind. This means your customers are in a buying and exploration phase — good for you, but it also means requirements shift.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Overfitting vs. generalization</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>A model overfits when it memorizes training examples instead of learning general patterns. Post-training data is especially prone to this because datasets are smaller and more curated. Your customers will care about data diversity within each vertical — they don't want 10,000 traces that all solve the same type of problem the same way. This has direct implications for your capture pipeline design.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Distribution shift</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>When the data a model sees during deployment differs from what it was trained on, performance degrades. This is why real workflow traces are valuable — synthetic data has the distribution of model outputs, not human behavior. But it also means your data needs to represent the actual distribution of real-world tasks, not just the easy or common ones.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Curriculum and data ordering</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>As the Nemotron paper shows, the order and mixture in which you present training data matters significantly. Phase 1 emphasizes diversity, Phase 2 emphasizes quality. Your customers may want your data tagged or stratified by difficulty, domain, and quality so they can slot it into their curricula appropriately. This is a product feature.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Context length and long-context training</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>Models are pushing toward 1M+ token contexts, and they need training data at those lengths. Long-context data is scarce and hard to produce synthetically. If Ground Foundry can capture workflow traces that naturally span long contexts (e.g., an engineer working through a large codebase over an hour), that's a premium product.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Evaluation and benchmarks</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>You should know the major benchmarks by name and what they measure: <span class="hl">SWE-Bench</span> (software engineering), <span class="hl">HumanEval/MBPP</span> (code generation), <span class="hl">MATH/GSM8K</span> (math reasoning), <span class="hl">MMLU</span> (knowledge), <span class="hl">IFBench</span> (instruction following), and <span class="hl">Tau-Bench</span> (tool use). When a customer says "we need data that moves the needle on SWE-Bench," you need to know what that implies about the kind of traces you should capture.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Tokenization</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>Different models use different tokenizers, which means the same text becomes different token sequences for different customers. Your data pipeline should store raw text, not pre-tokenized data. This sounds trivial but it's a real infrastructure decision.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Data licensing and provenance</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>Frontier labs are increasingly cautious about data provenance due to copyright litigation. Your 25/75 revenue share model with data partners is a strength here — it creates a clean licensing chain. You should understand the landscape of data licensing models (opt-in vs. opt-out, synthetic data copyright ambiguity, fair use arguments) because this is a competitive differentiator if you get it right.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIER 3 -->
+  <div class="section t3" id="tier3">
+    <div class="section-header">
+      <div class="tier-badge"><span class="dot"></span>Tier 3</div>
+      <div class="section-title">Know Conceptually So You're Never Lost</div>
+      <div class="section-desc">Deeper technical concepts your technical co-founder Kai will handle in detail — but you should follow at a high level.</div>
+    </div>
+    <div class="concepts">
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Attention mechanisms</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>Different ways models decide which parts of the input to focus on: self-attention, cross-attention, GQA, MQA. Matters because different architectures consume training data differently, which can affect what data formats your customers want.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Loss functions and gradients</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>The loss function measures how wrong the model is; gradients are the directions to adjust weights to reduce that wrongness. Backpropagation computes gradients; the optimizer uses them to update weights. You don't need the math, but understanding the training loop conceptually helps you follow technical conversations about why certain data is more or less useful for learning.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Distillation</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>Training a smaller model to mimic a larger one. Several of the datasets in the Nemotron paper were created by having large models (Qwen3-Coder-480B) perform tasks and recording their outputs as training data for the smaller model. This is relevant because some customers may use Ground Foundry's real-world traces as seeds for distillation pipelines.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Embeddings and vector similarity</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>Embeddings are numeric representations of text in high-dimensional space where similar meanings are close together. This is how decontamination works (checking if training data is too similar to benchmark data) and how data deduplication works. You'll encounter this in data pipeline engineering.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Fine-tuning vs. full training</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>Fine-tuning adjusts a pre-trained model on a smaller dataset for a specific task; full training trains from scratch. Almost all of Ground Foundry's customers will use your data for fine-tuning or RL, not pre-training from scratch. This means data quality per sample matters more than sheer volume.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">Inference optimization</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p>Quantization, speculative decoding, KV cache — how models are made cheaper and faster to run. Understanding quantization (reducing numerical precision for deployment) matters because some customers may want data formatted for quantization-aware training.</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-header" onclick="toggle(this)">
+          <span class="concept-title">RLHF infrastructure (PPO, GRPO, reward models, policy models)</span>
+          <span class="concept-arrow">▼</span>
+        </div>
+        <div class="concept-body">
+          <p><span class="hl">GRPO</span> (Group Relative Policy Optimization) is the dominant algorithm right now. It requires generating many candidate responses per prompt, and the quality of the reward signal is the bottleneck — which is where your data comes in. Kai should own the details, but knowing the vocabulary lets you follow the conversation.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- META -->
+  <div class="section meta" id="meta">
+    <div class="section-header">
+      <div class="tier-badge"><span class="dot"></span>The Meta-Concept</div>
+      <div class="section-title">What to Track</div>
+      <div class="section-desc">Three dynamics that directly affect Ground Foundry's market — keep a pulse on these.</div>
+    </div>
+    <div class="meta-cards">
+
+      <div class="meta-card">
+        <div class="meta-card-num">01</div>
+        <div class="meta-card-title">The synthetic-to-real data ratio in post-training</div>
+        <p>If labs find they can get away with mostly synthetic data, your market shrinks. Every indication so far is the opposite — the Nemotron paper repeatedly emphasizes the need for diverse, real-world-grounded data, and the agentic use cases (your five verticals) are exactly where synthetic data falls shortest.</p>
+      </div>
+
+      <div class="meta-card">
+        <div class="meta-card-num">02</div>
+        <div class="meta-card-title">Which post-training stages are compute-bottlenecked vs. data-bottlenecked</div>
+        <p>Right now, labs have more compute than good post-training data for agentic tasks. That's your window. Track whether this flips — either direction changes your positioning and pricing power.</p>
+      </div>
+
+      <div class="meta-card">
+        <div class="meta-card-num">03</div>
+        <div class="meta-card-title">Open vs. closed model dynamics</div>
+        <p>Open models (like Nemotron) publish their training recipes in detail, which tells you exactly what data they need. Closed labs (OpenAI, Anthropic, Google) are less transparent, but they need the same types of data. Your sales motion differs for each — open models let you go bottoms-up; closed labs require relationship-driven enterprise sales.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer>Ground Foundry internal reference · AI taxonomy organized by customer relevance</footer>
+
+<script>
+  function toggle(header) {
+    const concept = header.parentElement;
+    concept.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
